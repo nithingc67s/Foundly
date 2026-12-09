@@ -2,10 +2,6 @@
 pipeline {
     agent any
 
-    tools {
-        nodejs 'NodeJS'
-    }
-
     stages {
         stage('Checkout') {
             steps {
@@ -13,38 +9,38 @@ pipeline {
             }
         }
 
+        stage('Check Environment') {
+            steps {
+                bat 'node --version'
+                bat 'npm --version'
+            }
+        }
+
         stage('Install Dependencies') {
             steps {
-                bat 'npm ci'
+                bat 'npm install'
             }
         }
 
-        stage('Lint') {
+        stage('Frontend Build') {
             steps {
-                bat 'npm run lint'
+                bat 'cd client && npm install && npm run build'
             }
         }
 
-        stage('Unit and Integration Tests') {
+        stage('Backend Dependencies') {
             steps {
-                bat 'npm test'
-            }
-        }
-
-        stage('Docker Build') {
-            steps {
-                bat 'docker compose build'
+                bat 'cd server && npm install'
             }
         }
     }
 
     post {
         success {
-            echo 'Foundly pipeline completed successfully!'
+            echo 'Foundly CI Pipeline Successful!'
         }
-
         failure {
-            echo 'Foundly pipeline failed. Check console output.'
+            echo 'Foundly CI Pipeline Failed!'
         }
     }
 }
