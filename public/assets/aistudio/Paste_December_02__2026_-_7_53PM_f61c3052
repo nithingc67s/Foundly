@@ -1,0 +1,1296 @@
+# F​OUNDLY – COMPLETE MASTER DEVELOPMENT PROMPT
+
+## 1. ROLE AND OBJECTIVE
+
+Act as a Senior Full-Stack MERN Developer, Cloud-Native Architect, Kubernetes Engineer, DevOps Engineer, Security Engineer and QA Automation Engineer.
+
+Build a complete, production-oriented application named **Foundly – Public Lost & Found Platform**.
+
+This must be a functional, end-to-end application, not a prototype, static dashboard, UI-only project, or incomplete starter template.
+
+The application must use:
+
+- MongoDB
+- Express.js
+- React.js
+- Node.js
+- JavaScript (.js and .jsx)
+- Docker
+- Kubernetes
+- Amazon Elastic Kubernetes Service (EKS)
+
+Use a **Modular Monolith architecture** for the backend.
+
+Do not introduce unnecessary microservices.
+
+The application must not require user registration, login, JWT authentication or user accounts for public users.
+
+The final deliverable must include complete frontend, backend, database integration, security, automated testing, Docker images, Kubernetes manifests, AWS deployment configuration, CI/CD and technical documentation.
+
+---
+
+# 2. PROJECT OVERVIEW
+
+Project name: Foundly
+
+Tagline: Lost something? Let's find it.
+
+Description:
+
+Foundly is a public platform that allows people to report lost belongings, publish found-item reports, search existing reports and initiate secure ownership claims.
+
+The platform should work without requiring users to create accounts.
+
+Primary objectives:
+
+1. Make reporting lost items simple.
+2. Help people discover found belongings.
+3. Connect item owners with finders.
+4. Provide privacy-conscious claim verification.
+5. Maintain accurate item statuses.
+6. Prevent fraudulent claims and spam.
+7. Provide a scalable cloud-native deployment.
+
+Target users:
+
+- General public
+- Students
+- Travellers
+- Employees
+- Community members
+
+---
+
+# 3. TECHNOLOGY STACK
+
+## Frontend
+
+- React.js
+- Vite
+- JavaScript (.jsx)
+- Tailwind CSS
+- React Router
+- Axios
+- React Hook Form
+- Zod or an equivalent validation library
+- Lucide React icons
+
+## Backend
+
+- Node.js
+- Express.js
+- JavaScript (.js)
+- Mongoose
+- REST API architecture
+- Multer for controlled multipart uploads
+- AWS SDK for S3 integration
+- Structured logging
+- Centralized error handling
+
+## Database
+
+- MongoDB
+- Mongoose schemas
+- Indexes
+- Pagination
+- Text search
+- Aggregation pipelines
+
+Use MongoDB Atlas or another properly managed MongoDB deployment for production.
+
+Do not deploy a standalone MongoDB container with an ephemeral filesystem as a production database.
+
+## Infrastructure
+
+- Docker
+- Docker BuildKit
+- Amazon ECR
+- Amazon EKS
+- Kubernetes
+- AWS S3
+- AWS Load Balancer Controller
+- AWS IAM Roles for Service Accounts (IRSA) or EKS Pod Identity
+- GitHub Actions
+- Helm or Kustomize where appropriate
+
+## Monitoring
+
+- Prometheus
+- Grafana
+- OpenTelemetry
+- AWS CloudWatch
+
+## Testing
+
+- Jest
+- Supertest
+- React Testing Library
+- Playwright
+- k6
+
+Use JavaScript throughout the application. Do not introduce TypeScript.
+
+---
+
+# 4. FUNCTIONAL REQUIREMENTS
+
+## Module 1: Public Homepage
+
+Create a professional landing page.
+
+Include:
+
+- Foundly branding
+- Navigation
+- Hero section
+- Search bar
+- Report Lost button
+- Report Found button
+- Recently reported items
+- Category navigation
+- How It Works section
+- Statistics section
+- Footer
+
+Show the number of active lost reports, found reports and successfully returned items using real database data.
+
+Do not hardcode dashboard statistics.
+
+## Module 2: Report Lost Item
+
+Allow anyone to submit a lost-item report.
+
+Form fields:
+
+- Item name
+- Category
+- Description
+- Last known location
+- Lost date
+- Item image (optional)
+- Contact name
+- Contact email or phone
+- Additional identifying information (private)
+
+Categories:
+
+- Electronics
+- Wallets and money
+- Documents
+- Bags
+- Keys
+- Jewellery
+- Clothing
+- Books
+- Accessories
+- Other
+
+After submission:
+
+- Validate the form.
+- Store the record in MongoDB.
+- Generate a unique report reference.
+- Return a tracking reference.
+- Display submission confirmation.
+
+Do not expose private identifying details publicly.
+
+## Module 3: Report Found Item
+
+Allow public users to report found belongings.
+
+Fields:
+
+- Item name
+- Category
+- Description
+- Found location
+- Found date
+- Item image
+- Finder name
+- Contact information (private)
+- Secret identifying characteristics (private)
+
+After submission:
+
+- Generate a unique report ID.
+- Store the record.
+- Publish only safe public information.
+- Allow the finder to manage the listing through its private management capability.
+
+Never publish secret identifying characteristics.
+
+## Module 4: Explore Items
+
+Build a searchable public listing.
+
+Include:
+
+- Lost items
+- Found items
+- Item images
+- Categories
+- Locations
+- Report dates
+- Current status
+
+Filtering:
+
+- Category
+- Lost or found
+- Location
+- Date range
+- Status
+
+Search:
+
+- Item name
+- Description
+- Category
+- Location
+
+Implement server-side pagination, sorting and filtering.
+
+Do not fetch the entire database into the browser.
+
+## Module 5: Item Details
+
+Every listing must have a dedicated details page.
+
+Display:
+
+- Item name
+- Description
+- Category
+- Location
+- Date reported
+- Item image
+- Report type
+- Current status
+- Claim action where appropriate
+
+Never display private contact information or confidential item characteristics.
+
+## Module 6: Claim Verification
+
+This is one of Foundly's most important features.
+
+Implement a secure claim workflow.
+
+Workflow:
+
+1. A person discovers an item they believe belongs to them.
+2. They open its listing.
+3. They submit a claim.
+4. They provide identifying information.
+5. The system records the claim.
+6. The finder or authorized platform operator reviews it.
+7. The claim is accepted or rejected.
+8. A successful claim moves the item towards returned status.
+
+Claim fields:
+
+- Item reference
+- Claimant name
+- Contact details
+- Description of identifying characteristics
+- Supporting information
+- Submission timestamp
+
+Security requirements:
+
+- Keep claim submissions private.
+- Never expose claim answers through public APIs.
+- Prevent public enumeration of claim IDs.
+- Use secure random claim references.
+- Apply rate limiting.
+- Validate all submitted information.
+- Prevent repeated abusive submissions.
+- Never automatically approve claims solely because a claim code matches.
+
+A unique claim code can be an additional verification mechanism, but it must not replace ownership verification.
+
+## Module 7: Report Tracking
+
+Allow users to check report progress without an account.
+
+Use:
+
+- Unique report reference
+- Separate private tracking secret or secure tracking token
+
+Display:
+
+- Report submitted
+- Claim received
+- Claim under review
+- Claim approved
+- Claim rejected
+- Item returned
+- Report archived
+
+Do not allow report status modification through public tracking endpoints.
+
+## Module 8: Item Status Management
+
+Implement the following states:
+
+- LOST
+- FOUND
+- CLAIM_PENDING
+- CLAIM_APPROVED
+- RETURNED
+- ARCHIVED
+
+Validate allowed state transitions on the backend.
+
+Prevent unauthorized state changes.
+
+## Module 9: Automatic Archiving
+
+Implement scheduled jobs for:
+
+- Expired listings
+- Old unresolved reports
+- Expired tracking tokens
+- Temporary records
+- Cleanup of abandoned uploads
+
+Use a background worker or controlled scheduled process.
+
+Ensure scheduled jobs are safe when multiple Kubernetes replicas exist. Use distributed locking or a dedicated singleton job deployment where necessary.
+
+---
+
+# 5. ADMINISTRATION AND MODERATION
+
+Public users must not need authentication.
+
+However, operational moderation must not be publicly accessible.
+
+Implement a separate protected administrative interface.
+
+Use a managed identity provider with OIDC or an appropriately secured administrative access mechanism.
+
+Admin capabilities:
+
+- View reports
+- Review claims
+- Remove fraudulent listings
+- Mark spam
+- Archive inappropriate reports
+- Manage categories
+- View platform analytics
+- Review suspicious submissions
+
+Administrative access must be separated from public application access.
+
+Do not create public admin passwords, hardcoded credentials or hidden unauthenticated admin endpoints.
+
+Add audit logs for administrative actions.
+
+---
+
+# 6. DATABASE ARCHITECTURE
+
+Create the following MongoDB collections.
+
+## Items
+
+Fields:
+
+- _id
+- itemReference
+- itemName
+- slug
+- category
+- description
+- reportType
+- location
+- lostOrFoundDate
+- imageKey
+- publicImageUrl
+- status
+- contactName
+- encryptedContactDetails
+- privateVerificationData
+- trackingTokenHash
+- createdAt
+- updatedAt
+- archivedAt
+
+## Claims
+
+Fields:
+
+- _id
+- claimReference
+- itemId
+- claimantName
+- encryptedContactDetails
+- encryptedVerificationAnswers
+- claimStatus
+- submittedAt
+- reviewedAt
+- reviewNotes
+
+## Locations
+
+Fields:
+
+- _id
+- locationName
+- city
+- state
+- country
+- createdAt
+
+## AuditLogs
+
+Fields:
+
+- _id
+- action
+- targetType
+- targetId
+- actorReference
+- timestamp
+- metadata
+
+## PlatformMetrics
+
+Use appropriate aggregation or cached metrics for:
+
+- Total lost reports
+- Total found reports
+- Successful returns
+- Active claims
+- Archived reports
+
+Create:
+
+- Unique indexes for report references.
+- Text indexes for supported search fields.
+- Compound indexes for category, status and report type.
+- TTL indexes only for records whose lifecycle is suitable for automatic deletion.
+
+Do not apply TTL deletion to records that must be retained for audit or operational reasons.
+
+Use proper validation and avoid unnecessary database indexes.
+
+---
+
+# 7. BACKEND ARCHITECTURE
+
+Implement a modular monolith.
+
+Suggested structure:
+
+server/
+  src/
+    config/
+    modules/
+      items/
+        item.model.js
+        item.controller.js
+        item.service.js
+        item.routes.js
+        item.validation.js
+
+      claims/
+        claim.model.js
+        claim.controller.js
+        claim.service.js
+        claim.routes.js
+        claim.validation.js
+
+      locations/
+        location.model.js
+        location.controller.js
+        location.service.js
+        location.routes.js
+
+      moderation/
+        moderation.controller.js
+        moderation.service.js
+        moderation.routes.js
+
+      analytics/
+        analytics.controller.js
+        analytics.service.js
+        analytics.routes.js
+
+    middleware/
+      error.middleware.js
+      rateLimit.middleware.js
+      validation.middleware.js
+      requestId.middleware.js
+      security.middleware.js
+
+    jobs/
+      archiveReports.job.js
+      cleanupUploads.job.js
+
+    services/
+      storage.service.js
+      encryption.service.js
+      notification.service.js
+
+    utils/
+    app.js
+    server.js
+
+Rules:
+
+- Keep controllers thin.
+- Place business logic in services.
+- Use centralized error handling.
+- Validate request bodies.
+- Use consistent response structures.
+- Add request IDs.
+- Use async error handling.
+- Never expose database stack traces to users.
+- Keep database access out of React components.
+
+---
+
+# 8. API DESIGN
+
+Use versioned REST APIs.
+
+Base path:
+
+/api/v1
+
+Public endpoints:
+
+GET /items
+GET /items/:reference
+POST /items/lost
+POST /items/found
+GET /items/search
+POST /items/:reference/claims
+GET /tracking/:reference
+
+Private tracking:
+
+POST /tracking/verify
+
+Locations:
+
+GET /locations
+POST /locations/suggestions
+
+Public analytics:
+
+GET /analytics/public
+
+Protected administration endpoints:
+
+GET /admin/items
+GET /admin/claims
+PATCH /admin/claims/:id
+PATCH /admin/items/:id/status
+DELETE /admin/items/:id
+GET /admin/analytics
+
+Add proper authorization middleware for administrative endpoints.
+
+Public endpoints must not expose private contact details, claim answers, internal IDs or tracking secrets.
+
+Implement:
+
+- Correct HTTP status codes.
+- Pagination.
+- Filtering.
+- Sorting.
+- Input validation.
+- Rate limiting.
+- Consistent API errors.
+- OpenAPI/Swagger documentation.
+
+---
+
+# 9. FRONTEND REQUIREMENTS
+
+Create a polished, responsive application.
+
+Design direction:
+
+- Modern minimal design.
+- White and navy foundation.
+- Blue accent colour.
+- Clear typography.
+- Rounded item cards.
+- Consistent spacing.
+- Accessible forms.
+- Responsive mobile layout.
+
+Pages:
+
+1. Home
+2. Explore Items
+3. Lost Item Report
+4. Found Item Report
+5. Item Details
+6. Claim Submission
+7. Report Tracking
+8. About
+9. Privacy Policy
+10. Terms and Conditions
+11. Protected Admin Dashboard
+
+Frontend requirements:
+
+- Reusable React components.
+- Proper routing.
+- Loading states.
+- Empty states.
+- Error states.
+- Success notifications.
+- Form validation.
+- Image previews.
+- Responsive design.
+- Accessible keyboard navigation.
+
+Use real backend APIs.
+
+Do not use static mock data as a substitute for functional features.
+
+---
+
+# 10. SECURITY REQUIREMENTS
+
+Implement security throughout the application.
+
+- Helmet security headers.
+- Strict CORS configuration.
+- Request size limits.
+- API rate limiting.
+- Input sanitization.
+- NoSQL injection prevention.
+- XSS protection.
+- CSRF protection where cookie-based administrative sessions are used.
+- Secure file upload validation.
+- File type and size restrictions.
+- Randomized file names.
+- Private storage for sensitive attachments.
+- Encryption for sensitive contact information.
+- Secret management.
+- Dependency vulnerability checks.
+- Audit logging.
+- Safe error responses.
+
+Because public users do not authenticate, introduce controls against:
+
+- Spam submissions.
+- Automated abuse.
+- Fake reports.
+- Claim enumeration.
+- Excessive requests.
+- Malicious image uploads.
+
+Do not trust frontend validation alone.
+
+Never store AWS credentials in application source code or Docker images.
+
+---
+
+# 11. DOCKERIZATION
+
+Create production-ready Dockerfiles.
+
+Frontend:
+
+- Multi-stage Docker build.
+- Build React assets.
+- Serve through Nginx.
+- Use a non-root runtime where practical.
+
+Backend:
+
+- Multi-stage Docker build where beneficial.
+- Production dependencies only.
+- Non-root execution.
+- Minimal image.
+- Health endpoint.
+- Graceful shutdown.
+
+Worker:
+
+- Separate worker image or backend image with a dedicated worker entrypoint.
+- Safe job execution.
+- Graceful shutdown.
+
+Requirements:
+
+- Add .dockerignore.
+- Pin dependency versions.
+- Use supported base images.
+- Do not package .env files into images.
+- Use Docker image scanning.
+- Tag images with commit SHA.
+- Generate an SBOM.
+
+Create a local docker-compose.yml for development and integration testing.
+
+Kubernetes must be the production deployment target.
+
+---
+
+# 12. KUBERNETES IMPLEMENTATION
+
+Create a complete Kubernetes deployment configuration for Amazon EKS.
+
+Namespace:
+
+foundly
+
+Create manifests for:
+
+- Namespace
+- Frontend Deployment
+- Frontend Service
+- Backend Deployment
+- Backend Service
+- Worker Deployment
+- Ingress or Gateway configuration
+- ConfigMap
+- Secret references
+- HorizontalPodAutoscaler
+- PodDisruptionBudget
+- NetworkPolicy
+- ServiceAccount
+- ResourceQuota
+- LimitRange
+
+Requirements:
+
+1. Multiple frontend replicas.
+2. Multiple backend replicas.
+3. Health checks.
+4. Readiness probes.
+5. Liveness probes.
+6. Resource requests and limits.
+7. Rolling updates.
+8. Graceful termination.
+9. Horizontal autoscaling.
+10. Pod anti-affinity or topology spread constraints.
+11. Non-root containers.
+12. Security contexts.
+13. Restricted network communication.
+14. Secure secret injection.
+
+Use external managed services for production data and storage.
+
+Do not expose MongoDB publicly.
+
+Use an AWS Application Load Balancer through the AWS Load Balancer Controller or another explicitly documented supported ingress architecture.
+
+Do not assume that creating an Ingress object alone provisions a working load balancer.
+
+Use TLS certificates through AWS Certificate Manager.
+
+Configure DNS through Route 53 where appropriate.
+
+---
+
+# 13. AWS EKS INFRASTRUCTURE
+
+Create deployment documentation and infrastructure configuration.
+
+Recommended AWS services:
+
+- Amazon EKS
+- Amazon ECR
+- Amazon S3
+- Amazon CloudWatch
+- AWS IAM
+- AWS Certificate Manager
+- Amazon Route 53
+- AWS Load Balancer Controller
+- MongoDB Atlas or another managed MongoDB service
+
+Use Terraform for repeatable infrastructure provisioning where feasible.
+
+Create infrastructure modules for:
+
+- VPC
+- Public and private subnets
+- EKS cluster
+- Managed node groups
+- ECR repositories
+- IAM roles
+- Security groups
+- Cluster access
+- Load balancer integration
+
+Use private worker nodes where practical.
+
+Use IAM Roles for Service Accounts or EKS Pod Identity.
+
+Avoid permanent AWS access keys in GitHub Actions.
+
+Use GitHub Actions OIDC to authenticate to AWS.
+
+Clearly document all paid AWS resources and potential costs.
+
+Do not automatically create expensive infrastructure without explicit operator approval.
+
+---
+
+# 14. CI/CD PIPELINE
+
+Create GitHub Actions workflows.
+
+Workflow 1: Pull Request Validation
+
+- Install dependencies.
+- Run linting.
+- Run unit tests.
+- Run integration tests.
+- Build frontend.
+- Build backend.
+- Scan dependencies.
+
+Workflow 2: Docker Build
+
+- Build frontend image.
+- Build backend image.
+- Build worker image.
+- Scan container images.
+- Generate SBOM.
+- Push approved images to Amazon ECR.
+
+Workflow 3: Kubernetes Deployment
+
+- Authenticate through GitHub OIDC.
+- Connect to EKS.
+- Validate Kubernetes manifests.
+- Deploy the application.
+- Wait for rollout completion.
+- Verify deployment health.
+- Execute smoke tests.
+- Support rollback if deployment verification fails.
+
+Never deploy automatically from untrusted pull requests.
+
+Use protected production environments and approval gates.
+
+---
+
+# 15. TESTING REQUIREMENTS
+
+Testing is mandatory.
+
+Do not mark the project complete merely because the frontend opens.
+
+## A. Unit testing
+
+Use Jest.
+
+Test:
+
+- Item validation.
+- Claim validation.
+- Report reference generation.
+- Status transitions.
+- Date calculations.
+- Search utilities.
+- Encryption helpers.
+- Business services.
+
+## B. Integration testing
+
+Use Jest and Supertest.
+
+Test:
+
+- API endpoints.
+- MongoDB integration.
+- Item creation.
+- Item retrieval.
+- Search and pagination.
+- Claim submission.
+- Claim approval and rejection.
+- Tracking verification.
+- Status updates.
+- Rate limiting.
+- Error handling.
+
+Use a dedicated test database or isolated test containers.
+
+Clean up test data reliably.
+
+## C. System testing
+
+Use Playwright.
+
+Test complete workflows:
+
+1. Open Foundly homepage.
+2. Submit a lost report.
+3. Submit a found report.
+4. Search for an item.
+5. Open item details.
+6. Submit a claim.
+7. Verify the claim workflow.
+8. Track a report.
+9. Verify returned status.
+10. Verify mobile responsiveness.
+
+Test unauthorized administrative access.
+
+Test application behavior when backend or database dependencies are unavailable.
+
+## D. Load testing
+
+Use k6.
+
+Create scenarios for:
+
+- Homepage traffic.
+- Item browsing.
+- Search traffic.
+- Item reporting.
+- Claim submission.
+- Concurrent users.
+- Traffic spikes.
+
+Test at progressively increasing load.
+
+Measure:
+
+- Requests per second.
+- Response time.
+- p50 latency.
+- p95 latency.
+- p99 latency.
+- Error rate.
+- CPU utilization.
+- Memory utilization.
+- Database latency.
+
+Set initial engineering targets such as:
+
+- p95 read API latency below 500 ms under the agreed test environment.
+- Error rate below 1% under the target normal load.
+- No unexpected data loss.
+- No duplicate report creation due to retries.
+
+These are targets to validate, not guaranteed performance claims.
+
+Produce an HTML or JSON load-test report.
+
+Do not run destructive load tests against production.
+
+---
+
+# 16. MONITORING AND OBSERVABILITY
+
+Implement:
+
+- Structured JSON logs.
+- Request correlation IDs.
+- API latency metrics.
+- Error rate metrics.
+- Request throughput.
+- Database connection metrics.
+- Container CPU and memory monitoring.
+- Pod restart monitoring.
+- Kubernetes deployment monitoring.
+
+Integrate:
+
+- Prometheus.
+- Grafana.
+- OpenTelemetry.
+- AWS CloudWatch.
+
+Create dashboards for:
+
+1. Application health.
+2. API performance.
+3. Kubernetes infrastructure.
+4. Database health.
+5. Request and error trends.
+
+Create alerts for:
+
+- High error rate.
+- Unhealthy pods.
+- Repeated restarts.
+- High CPU.
+- High memory.
+- Database connection failures.
+- Deployment failures.
+
+Do not expose monitoring endpoints publicly without protection.
+
+---
+
+# 17. DOCUMENTATION
+
+Create complete documentation.
+
+README.md must contain:
+
+- Project introduction.
+- Feature list.
+- Architecture.
+- Technology stack.
+- Prerequisites.
+- Local installation.
+- Environment configuration.
+- Docker instructions.
+- Testing instructions.
+- Kubernetes deployment.
+- AWS EKS deployment.
+- CI/CD configuration.
+- Monitoring setup.
+- Troubleshooting.
+
+Also create:
+
+docs/
+  architecture.md
+  database-design.md
+  api-documentation.md
+  security.md
+  testing.md
+  docker.md
+  kubernetes.md
+  aws-eks-deployment.md
+  monitoring.md
+  ci-cd.md
+
+Include:
+
+- Architecture diagrams.
+- ER/database diagrams.
+- API examples.
+- Deployment diagrams.
+- Troubleshooting commands.
+- Environment variable reference.
+
+Document assumptions and known limitations.
+
+---
+
+# 18. REQUIRED PROJECT STRUCTURE
+
+foundly/
+  client/
+    src/
+      components/
+      pages/
+      layouts/
+      hooks/
+      services/
+      context/
+      utils/
+    Dockerfile
+
+  server/
+    src/
+      config/
+      modules/
+      middleware/
+      services/
+      jobs/
+      utils/
+      app.js
+      server.js
+    Dockerfile
+
+  worker/
+    src/
+    Dockerfile
+
+  tests/
+    unit/
+    integration/
+    system/
+    load/
+
+  infrastructure/
+    terraform/
+      modules/
+      environments/
+
+  k8s/
+    base/
+    overlays/
+      dev/
+      staging/
+      production/
+
+  .github/
+    workflows/
+
+  docs/
+
+  docker-compose.yml
+  .dockerignore
+  .gitignore
+  README.md
+
+Adapt the structure when justified, but maintain clear separation of responsibilities.
+
+---
+
+# 19. DEVELOPMENT EXECUTION STRATEGY
+
+Build the project in controlled phases.
+
+PHASE 1 – Foundation
+
+- Inspect existing repository.
+- Establish architecture.
+- Create frontend and backend.
+- Configure MongoDB.
+- Establish API structure.
+- Implement health endpoints.
+
+PHASE 2 – Core application
+
+- Homepage.
+- Lost reports.
+- Found reports.
+- Item listings.
+- Item search.
+- Item details.
+
+PHASE 3 – Claim workflow
+
+- Claim submission.
+- Private verification.
+- Tracking references.
+- Status transitions.
+- Administrative moderation.
+
+PHASE 4 – Security and testing
+
+- Security middleware.
+- Validation.
+- Rate limiting.
+- Unit tests.
+- Integration tests.
+- System tests.
+
+PHASE 5 – Containerization
+
+- Dockerfiles.
+- Docker Compose.
+- Container health checks.
+- Local integration verification.
+
+PHASE 6 – Kubernetes
+
+- Kubernetes manifests.
+- Deployments.
+- Services.
+- Ingress.
+- HPA.
+- Network policies.
+- Monitoring.
+
+PHASE 7 – AWS EKS and CI/CD
+
+- Terraform.
+- ECR.
+- EKS.
+- GitHub OIDC.
+- GitHub Actions.
+- Deployment verification.
+
+PHASE 8 – Performance and release
+
+- Load testing.
+- Security scanning.
+- Performance optimization.
+- Documentation.
+- Final release checklist.
+
+---
+
+# 20. STRICT DEVELOPMENT RULES
+
+1. Use JavaScript only. Do not use TypeScript.
+2. Do not implement public user authentication.
+3. Do not build a microservices architecture.
+4. Do not create unnecessary features.
+5. Do not use fake APIs in the completed application.
+6. Do not hardcode production credentials.
+7. Do not commit .env files.
+8. Do not expose private claim data.
+9. Do not expose database credentials.
+10. Do not use local container storage for production user uploads.
+11. Do not expose MongoDB directly to the internet.
+12. Do not create insecure public admin endpoints.
+13. Do not skip tests.
+14. Do not claim tests passed without executing them.
+15. Do not claim EKS deployment succeeded without verifying it.
+16. Do not leave critical features as TODO placeholders.
+17. Do not silently replace failing functionality with mock data.
+18. Maintain readable, maintainable code.
+19. Use proper Git commits and meaningful file names.
+20. Keep deployment reproducible.
+
+---
+
+# 21. FINAL ACCEPTANCE CRITERIA
+
+The project is complete only when:
+
+- The frontend is fully functional.
+- The backend APIs are operational.
+- MongoDB integration works.
+- Lost reports can be submitted.
+- Found reports can be submitted.
+- Search and filters work.
+- Claim verification works.
+- Private information is protected.
+- Report tracking works.
+- Status transitions are validated.
+- Administrative moderation is protected.
+- Docker images build successfully.
+- Docker Compose works locally.
+- Kubernetes manifests validate.
+- The application deploys successfully to EKS when AWS infrastructure is configured.
+- Autoscaling is configured and verified.
+- CI/CD executes successfully.
+- Unit tests pass.
+- Integration tests pass.
+- System tests pass.
+- Load tests execute and produce reports.
+- Monitoring is operational.
+- Documentation is complete.
+
+---
+
+# 22. FINAL INSTRUCTION
+
+Start by inspecting the existing repository.
+
+If it is empty, create the project structure from scratch.
+
+If it already contains code, inspect and reuse valid components instead of rebuilding everything unnecessarily.
+
+Do not stop after generating plans or architecture diagrams.
+
+Implement the actual application, run it, test it, identify errors, fix them and verify the final result.
+
+Maintain a DEVELOPMENT_STATUS.md file with:
+
+- Completed phases.
+- In-progress tasks.
+- Pending tasks.
+- Test results.
+- Build results.
+- Deployment status.
+- Known issues.
+
+Work incrementally and do not mark a phase complete until its acceptance criteria have been verified.
+
+**Final goal: Deliver a working, secure, tested, Dockerized, Kubernetes-ready Foundly application with a reproducible Amazon EKS deployment process.**

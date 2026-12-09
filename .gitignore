@@ -1,0 +1,14 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+.mongodb-data/
+server/uploads/*
+!server/uploads/.gitkeep
+playwright-report/
+test-results/
+sbom.json

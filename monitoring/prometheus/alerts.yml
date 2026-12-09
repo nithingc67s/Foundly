@@ -1,0 +1,37 @@
+groups:
+  - name: foundly-alerts
+    rules:
+      - alert: FoundlyHighHttpErrorRate
+        expr: |
+          sum(rate(foundly_http_requests_total{status_code=~"5.."}[5m]))
+          /
+          clamp_min(sum(rate(foundly_http_requests_total[5m])), 1) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High 5xx error rate on Foundly API"
+
+      - alert: FoundlyMongoDbDisconnected
+        expr: foundly_mongodb_connection_state == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Foundly API lost connection to MongoDB"
+
+      - alert: FoundlyHighApiLatency
+        expr: histogram_quantile(0.95, sum(rate(foundly_http_request_duration_seconds_bucket[5m])) by (le)) > 0.5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Foundly p95 API latency exceeds 500ms target"
+
+      - alert: FoundlyPodRestarts
+        expr: increase(kube_pod_container_status_restarts_total{namespace="foundly"}[15m]) > 2
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Repeated container restarts in foundly namespace"

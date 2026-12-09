@@ -1,0 +1,52 @@
+name: Deploy to Amazon EKS
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Commit SHA image tag to deploy"
+        required: true
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy-production:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials via GitHub OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Update kubeconfig for EKS
+        run: aws eks update-kubeconfig --name foundly-eks --region us-east-1
+
+      - name: Validate Kustomize manifests
+        run: kubectl kustomize k8s/overlays/production > rendered.yaml && kubectl apply --dry-run=client -f rendered.yaml
+
+      - name: Deploy workloads to EKS
+        run: |
+          kubectl apply -k k8s/overlays/production
+          kubectl -n foundly set image deployment/foundly-backend api=${{ vars.ECR_REGISTRY }}/foundly-backend:${{ inputs.image_tag }}
+          kubectl -n foundly set image deployment/foundly-frontend web=${{ vars.ECR_REGISTRY }}/foundly-frontend:${{ inputs.image_tag }}
+          kubectl -n foundly set image deployment/foundly-worker worker=${{ vars.ECR_REGISTRY }}/foundly-worker:${{ inputs.image_tag }}
+
+      - name: Verify rollout health with automated rollback
+        run: |
+          if ! kubectl -n foundly rollout status deployment/foundly-backend --timeout=180s || \
+             ! kubectl -n foundly rollout status deployment/foundly-frontend --timeout=180s; then
+            echo "Rollout failed; triggering rollback"
+            kubectl -n foundly rollout undo deployment/foundly-backend
+            kubectl -n foundly rollout undo deployment/foundly-frontend
+            exit 1
+          fi
+
+      - name: Execute post-deploy smoke test
+        run: curl -fsS https://foundly.example.com/api/v1/health

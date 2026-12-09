@@ -1,0 +1,6 @@
+{
+  "name": "Foundly — Public Lost & Found Platform",
+  "description": "Report lost belongings, publish found items, search active community listings, and initiate privacy-conscious ownership claims without requiring public accounts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
